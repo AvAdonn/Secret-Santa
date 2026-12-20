@@ -1,7 +1,9 @@
-from aiogram import BaseMiddleware
-from aiogram.types import TelegramObject, Message, CallbackQuery
 import logging
-from typing import Any, Callable, Awaitable
+from collections.abc import Awaitable, Callable
+from typing import Any
+
+from aiogram import BaseMiddleware
+from aiogram.types import TelegramObject
 
 from database.engine import async_session
 

@@ -1,7 +1,7 @@
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import BigInteger, DateTime, ForeignKey, Numeric, String
 from sqlalchemy.sql import func
-from database.enums import RoomStatus, UserRole
+from database.enums import RoomStatus, UserRole,UserLang
 from decimal import Decimal
 from sqlalchemy import UniqueConstraint, CheckConstraint
 
@@ -15,6 +15,10 @@ class Users(Base):
     
     tg_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=False, unique=True)
     name: Mapped[str | None] = mapped_column(String(100))
+    age: Mapped[int | None]
+    description: Mapped[str | None]
+    completed_profile: Mapped[bool | None]
+    language: Mapped[str] = mapped_column(String, default=UserLang.RU)
     role: Mapped[str] = mapped_column(String(20), default=UserRole.USER)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 

@@ -1,11 +1,11 @@
-from aiogram import BaseMiddleware
-from aiogram.types import TelegramObject, Message, CallbackQuery, User
 import logging
-from typing import Any, Callable, Awaitable
+from collections.abc import Awaitable, Callable
+from typing import Any
 
-from database.engine import async_session
+from aiogram import BaseMiddleware
+from aiogram.types import TelegramObject, User
 
-from database.requests import get_user, create_user
+from database.requests import create_user, get_user
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +29,7 @@ class AuthMiddleware(BaseMiddleware):
             
         db_user = await get_user(data['session'], user.id)
         if db_user is None:
-            db_user = await create_user(data['session'], user.id, user.first_name)
+            db_user = await create_user(data['session'], user.id, user.first_name, user.language_code)
             
         data['db_user'] = db_user
             

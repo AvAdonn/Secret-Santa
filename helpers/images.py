@@ -1,0 +1,12 @@
+photos = {
+    'test-0': 'AgACAgQAAxkBAAN8aybhEvPvzpUD4XiFkMElJKQOWLAAAtYRaxuB-zhR3UZHBOdisNQBAAMCAAN5AAM9BA',
+    'test-1': 'AgACAgQAAxkBAAN6aybg6a3E8ffD9Xq2Uf0WNsgcPykAAtMRaxuB-zhR-VLjQKz-FioBAAMCAAN5AAM9BA',
+    'settings': 'AgACAgQAAxkBAAIBOGsntnWOguzpaaHF_pqSq84fBMnJAAKzFmsbgftAUdImig0yz8gXAQADAgADeQADPQQ',
+    'language': 'AgACAgQAAxkBAAIBWmsnvHUpSdmZT_J5L6RgqmU-EfwGAAK6FmsbgftAUQ5CI6kOhR78AQADAgADeQADPQQ',
+    'support': 'AgACAgQAAxkBAAIBXmsnvPbAeG7gFFZ3C3NL26DYNCiqAAK7FmsbgftAUSRo30TkkBT8AQADAgADeQADPQQ',
+    'profile': 'AgACAgQAAxkBAAIBmGsn1eHrcybzr3Y-DU7ALNG3QxDlAALrFmsbgftAUSoINghpTGCqAQADAgADeQADPQQ',
+    'main': 'AgACAgQAAxkBAAIB2msn5F4_dl4g_HpZf4Blsm_WRnEKAAL6FmsbgftAUTH3Iyqd8JceAQADAgADeQADPQQ',
+   
+   
+    
+}
