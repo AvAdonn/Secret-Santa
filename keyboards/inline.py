@@ -1,15 +1,19 @@
 from aiogram.types import (
-    InlineKeyboardMarkup,
     InlineKeyboardButton,
+    InlineKeyboardMarkup,
 )
-
 from aiogram.utils.keyboard import InlineKeyboardBuilder
-
 from fluentogram import TranslatorRunner
 
-from callbacks.language import LanguageCallback
+import database.requests as req
 
+from callbacks.language import LanguageCallback 
+from callbacks.rooms import MyRoomsCallback
 from helpers.available_laguages import languages
+from database.models import Users
+
+from sqlalchemy.ext.asyncio import AsyncSession
+
 
 def settings(i18n: TranslatorRunner) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
@@ -99,3 +103,52 @@ def cancel(i18n: TranslatorRunner) -> InlineKeyboardMarkup:
     )
     
     return builder.as_markup()
+
+
+def rooms(i18n: TranslatorRunner) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [InlineKeyboardButton(
+                text=i18n.get('create-room'),
+                callback_data='room:create',
+                icon_custom_emoji_id='5382357040008021292',
+                style='danger'),
+            InlineKeyboardButton(
+                text=i18n.get('my-rooms'),
+                callback_data='room:my',
+                icon_custom_emoji_id='5264919878082509254',
+                style='danger')],
+            [InlineKeyboardButton(
+                            text=i18n.get('invite-room'),
+                            callback_data='room:invite',
+                            icon_custom_emoji_id='5792075045777982316'
+                        )],
+            [InlineKeyboardButton(
+                text=i18n.get('inl-back'),
+                callback_data='back:main',
+                icon_custom_emoji_id='5792075045777982316'
+            )]
+        ]
+    )
+
+
+async def my_rooms(session: AsyncSession, tg_id: int, i18n: TranslatorRunner):
+    builder = InlineKeyboardBuilder()
+
+    rooms_db = await req.get_rooms(session, tg_id)
+
+    for room_id, name in rooms_db:
+        builder.button(
+            text=name,
+            callback_data=MyRoomsCallback(room_id=room_id).pack(),
+            icon_custom_emoji_id='5792075045777982316',
+            style='danger'
+        )
+
+
+
+    builder.button(
+        text=i18n.get('inl-back'),
+        callback_data='room:back',
+        icon_custom_emoji_id='5792075045777982316'
+    )

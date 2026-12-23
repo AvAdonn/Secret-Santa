@@ -1,22 +1,17 @@
-from aiogram import Router, F
-from aiogram.types import Message, CallbackQuery
+import logging
+
+from aiogram import Bot, F, Router
 from aiogram.exceptions import TelegramBadRequest
-import database.requests as req
-from database.models import Users
-
 from aiogram.fsm.context import FSMContext
-
+from aiogram.types import Message
 from fluentogram import TranslatorRunner
-from aiogram import Bot
-
-import keyboards.inline as inl
-
-from helpers.images import photos
-from states.profile import ProfileState
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
-import logging
+import database.requests as req
+import keyboards.inline as inl
+from database.models import Users
+from helpers.images import photos
+from states.profile import ProfileState
 
 profile = Router(name='profile')
 logger = logging.getLogger(__name__)

@@ -1,17 +1,17 @@
-from aiogram import Router, F
-from aiogram.types import Message, CallbackQuery, InputMediaPhoto
-from aiogram.exceptions import TelegramBadRequest
-import database.requests as req
-from database.models import Users
-import keyboards.inline as inl
-from fluentogram import TranslatorRunner, TranslatorHub
-from callbacks.language import LanguageCallback
-from sqlalchemy.ext.asyncio import AsyncSession
 import logging
 
-from helpers.images import photos
-
+from aiogram import F, Router
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.fsm.context import FSMContext
+from aiogram.types import CallbackQuery, InputMediaPhoto, Message
+from fluentogram import TranslatorHub, TranslatorRunner
+from sqlalchemy.ext.asyncio import AsyncSession
+
+import database.requests as req
+import keyboards.inline as inl
+from callbacks.language import LanguageCallback
+from database.models import Users
+from helpers.images import photos
 
 logger = logging.getLogger(__name__)
 

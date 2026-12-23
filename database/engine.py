@@ -2,8 +2,9 @@ import logging
 import os
 
 from dotenv import load_dotenv
-from .models import Base
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from .models import Base
 
 logger = logging.getLogger(__name__)
 load_dotenv()

@@ -4,16 +4,15 @@ import os
 
 from aiogram import Bot, Dispatcher
 from dotenv import load_dotenv
-from middleware.db_middleware import DatabaseMiddleware
-from middleware.auth_middleware import AuthMiddleware
-from middleware.i18n_middlewares import InternationalizationMiddleware
 
 from database.engine import init_models
 from handlers import get_routers
-from services.logging import setup_logger
-from services.i18n import create_translator_hub
+from middleware.auth_middleware import AuthMiddleware
+from middleware.db_middleware import DatabaseMiddleware
 from middleware.handler_middleware import HandlerMiddleware
-
+from middleware.i18n_middlewares import InternationalizationMiddleware
+from services.i18n import create_translator_hub
+from services.logging import setup_logger
 
 load_dotenv()
 setup_logger()

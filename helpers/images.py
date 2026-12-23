@@ -6,7 +6,10 @@ photos = {
     'support': 'AgACAgQAAxkBAAIBXmsnvPbAeG7gFFZ3C3NL26DYNCiqAAK7FmsbgftAUSRo30TkkBT8AQADAgADeQADPQQ',
     'profile': 'AgACAgQAAxkBAAIBmGsn1eHrcybzr3Y-DU7ALNG3QxDlAALrFmsbgftAUSoINghpTGCqAQADAgADeQADPQQ',
     'main': 'AgACAgQAAxkBAAIB2msn5F4_dl4g_HpZf4Blsm_WRnEKAAL6FmsbgftAUTH3Iyqd8JceAQADAgADeQADPQQ',
-   
-   
+    'rooms': 'AgACAgQAAxkBAAICk2spbQzwl4ZRSH8u0Vli-DEDl25BAAJgE2sb1dpIUd0LqpjSMpKTAQADAgADeQADPQQ',
+    'my_rooms': '',
+
+
+
     
 }

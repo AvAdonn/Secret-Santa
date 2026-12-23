@@ -1,11 +1,11 @@
+import logging
+
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
-from database.models import Users
 
 from database.enums import UserRole
-from sqlalchemy import select 
-from sqlalchemy.exc import IntegrityError
-import logging
-from sqlalchemy.exc import SQLAlchemyError
+from database.models import Users, Rooms, Participants
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +37,7 @@ async def change_language(session: AsyncSession, db_user: Users, code: str) -> b
         logger.info('[REQ]Language changed.')
         
         return True
-    except Exception as e:
+    except Exception:
         logger.warning('[REQ]Lang not changed.')
         await session.rollback()
         return False
@@ -56,3 +56,12 @@ async def add_user_info(session: AsyncSession, db_user: Users, name: str, age: i
         await session.rollback()
         logger.error(f'[ADD-INFO]Failed to update user-info -> {e}')
         return False
+
+
+async def get_rooms(session: AsyncSession, tg_id: int) -> list[tuple[str, str]]:
+    res = await session.execute(
+        select(Rooms.invite_code, Rooms.name)
+        .join(Participants, Participants.room_code == Rooms.invite_code)
+        .where(Participants.giver_id == tg_id))
+
+    return list(res.tuples().all()) 

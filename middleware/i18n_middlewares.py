@@ -1,12 +1,12 @@
 import logging
 from _collections_abc import Awaitable, Callable
 from typing import Any
-from fluentogram import TranslatorHub
 
 from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject
+from fluentogram import TranslatorHub
 
-from database.models import Users 
+from database.models import Users
 
 logger = logging.getLogger(__name__)
 

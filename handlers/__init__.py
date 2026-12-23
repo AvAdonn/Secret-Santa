@@ -1,12 +1,13 @@
 from aiogram import Router
 
+from handlers.user import (
+    profile,
+    room,
+    settings,
+)
+
 from . import (
     common,
-)
-from handlers.user import (
-    room,
-    profile,
-    settings,
 )
 
 

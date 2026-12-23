@@ -69,3 +69,14 @@ description-profile = <tg-emoji emoji-id="5445180381345097307">🌎</tg-emoji> �
     <b>┗Тепер розкажи трішки про себе(Інтереси/хобі/захоплення).</b>
 
 profile-not-saved = profile-not-saved
+
+create-room = Створити кімнату
+my-rooms = Мої кімнати
+
+main-rooms = <tg-emoji emoji-id='5463156670609768068'>🎄</tg-emoji> <b>Новорічні кімнати</b>
+    Тут усе для вашої тусовки: створюй власну кімнату для Таємного Санти))    
+
+clb-my-rooms = <tg-emoji emoji-id='5463156670609768068'>🎄</tg-emoji> <b>Мої кімнати</b>
+    Нижче список усіх кімнат
+
+invite-room = Приєднатись

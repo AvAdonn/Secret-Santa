@@ -5,8 +5,6 @@ from typing import Any
 from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject
 
-from database.engine import async_session
-
 logger = logging.getLogger(__name__)
 
 

@@ -1,11 +1,9 @@
 from aiogram.types import (
-    ReplyKeyboardMarkup,
     KeyboardButton,
+    ReplyKeyboardMarkup,
 )
-
-from aiogram.utils.keyboard import ReplyKeyboardBuilder
-
 from fluentogram import TranslatorRunner
+
 
 def main_kb(i18n: TranslatorRunner) -> ReplyKeyboardMarkup:
     return ReplyKeyboardMarkup(
